@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Clipper</title>
+<link rel="icon" href="clipper-icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f5,#141414);--card:light-dark(#fff,#1d1d1d);--line:light-dark(#dededb,#3a3a3a);--text:light-dark(#1b1b1a,#f2f2f0);--soft:light-dark(#62625e,#a5a5a0);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--text);font:16px/1.5 Geist,system-ui,sans-serif}
+form{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+img{display:block;margin-bottom:14px}h1{font-size:20px;font-weight:600;margin:0 0 16px}label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+input,button{width:100%;height:44px;border-radius:9px;font:inherit}input{border:1px solid var(--line);background:transparent;color:inherit;padding:0 12px}
+button{margin-top:14px;border:0;background:var(--text);color:var(--card);font-weight:500;cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}p{margin:12px 0 0;color:var(--bad);font-size:14px;min-height:21px}
+</style>
+</head>
+<body>
+<form id="f">
+  <img src="clipper-icon.svg" alt="" width="36" height="36">
+  <h1>Sign in to Clipper</h1>
+  <label for="p">Password</label>
+  <input id="p" type="password" autocomplete="current-password" required autofocus>
+  <button id="b">Sign in</button>
+  <p id="e" role="alert"></p>
+</form>
+<script>
+document.getElementById('f').onsubmit = async ev => {
+  ev.preventDefault(); const b = document.getElementById('b'), e = document.getElementById('e'); b.disabled = true; e.textContent = '';
+  try {
+    const r = await fetch('/api/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({password: document.getElementById('p').value})});
+    if(r.ok) return location.replace('./');
+    e.textContent = (await r.json()).error;
+  } catch(x){ e.textContent = 'The site did not answer. Try again.'; }
+  b.disabled = false;
+};
+</script>
+</body>
+</html>

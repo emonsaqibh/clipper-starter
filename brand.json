@@ -1,0 +1,8 @@
+{
+  "background": "#101418",
+  "text": "#FFFFFF",
+  "accent": "#FFC83D",
+  "caption_text": "#FFFFFF",
+  "caption_box": "rgba(10,12,16,0.78)",
+  "font": "'Inter', 'Helvetica Neue', 'Kohinoor Bangla', 'Noto Sans Bengali', sans-serif"
+}

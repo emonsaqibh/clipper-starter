@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "telegram": { "type": "stdio", "command": ".venv/bin/python", "args": ["mcp/telegram/server.py"] },
+    "studio": { "type": "stdio", "command": ".venv/bin/python", "args": ["mcp/studio/server.py"] },
+    "buffer": { "type": "stdio", "command": ".venv/bin/python", "args": ["mcp/buffer/server.py"] },
+    "planner": { "type": "stdio", "command": ".venv/bin/python", "args": ["mcp/planner/server.py"] },
+    "trends": { "type": "stdio", "command": ".venv/bin/python", "args": ["mcp/trends/server.py"] },
+    "meta": { "type": "stdio", "command": ".venv/bin/python", "args": ["mcp/meta/server.py"] },
+    "youtube": { "type": "stdio", "command": ".venv/bin/python", "args": ["mcp/youtube/server.py"] },
+    "email": { "type": "stdio", "command": ".venv/bin/python", "args": ["mcp/email/server.py"] },
+    "notion": { "type": "http", "url": "https://mcp.notion.com/mcp" },
+    "higgsfield": { "type": "http", "url": "https://mcp.higgsfield.ai/mcp" }
+  }
+}

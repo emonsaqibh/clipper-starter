@@ -1,0 +1,17 @@
+# Private or made on this computer: never in git
+/config/
+/state/
+/out/
+/videos/
+/clipper.env
+/PAUSED
+.claude-home/
+.claude/settings.local.json
+.env
+.env.*
+.vercel/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

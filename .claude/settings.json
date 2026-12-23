@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__telegram", "mcp__studio", "mcp__buffer", "mcp__email", "mcp__notion", "mcp__gdrive", "mcp__higgsfield", "mcp__planner", "mcp__trends", "mcp__meta", "mcp__youtube",
+      "Read(/videos/**)", "Read(/docs/**)", "Read(/out/**)", "Edit(/out/reports/**)", "WebSearch", "WebFetch"
+    ],
+    "deny": [
+      "Read(/config/**)", "Read(/.claude-home/.credentials.json)", "Edit(/state/**)", "Edit(/config/**)", "Edit(/hooks/**)",
+      "Edit(/lib/**)", "Edit(/mcp/**)", "Edit(/PAUSED)", "Edit(/clipper.env)", "Edit(/.mcp.json)", "Edit(/.claude/settings.json)",
+      "Edit(/videos/**)", "Bash(security:*)", "Bash(launchctl:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "mcp__.*|Bash|Write|Edit|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/guard.py\"" }] }
+    ]
+  }
+}
